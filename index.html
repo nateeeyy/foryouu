@@ -6,52 +6,48 @@
 <title>For Reverie 💙</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;padding:22px;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
-  .container{width:100%;max-width:300px}
-  h1{font-style:italic;font-size:1.1rem;margin:0 auto 18px}
-  #status{font-size:.7rem;opacity:.8;font-family:Arial,sans-serif;margin-top:14px}
-  #tapText{margin-top:16px;font-size:.82rem;font-style:italic}
+  body{margin:0;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh;overflow:hidden}
+  h1{position:fixed;top:28px;left:0;right:0;font-style:italic;font-size:1.1rem;margin:0}
+  #tapText{position:fixed;bottom:52px;left:0;right:0;font-size:.82rem;font-style:italic}
+  #status{position:fixed;bottom:28px;left:0;right:0;font-size:.7rem;opacity:.8;font-family:Arial,sans-serif}
 
-  .stage{position:relative;width:220px;height:270px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-
-  /* PAPER SAME SIZE SA ENVELOPE BEH */
+  /* GITNA AGAD BEH, KAHIT HINDI PA TINATAP */
+  .stage{
+    position:fixed;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:220px;height:270px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
   .paper{
-    position:absolute;z-index:2;left:50%;bottom:150px;
-    width:180px;background:#fff8e7;color:#24304d;border-radius:10px;
+    position:absolute;z-index:2;left:50%;bottom:150px;width:180px;
+    background:#fff8e7;color:#24304d;border-radius:10px;
     padding:0 13px;font-size:.68rem;line-height:1.6;font-style:italic;
     max-height:0;opacity:0;overflow:hidden;
-    transform:translateX(-50%) translateY(50px) rotate(0deg);
+    transform:translateX(-50%) translateY(50px);
     transition:all .9s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
   .open .paper{
-    max-height:48vh;opacity:1;overflow-y:auto;
-    transform:translateX(-50%) translateY(0) rotate(-3deg);
+    max-height:46vh;opacity:1;overflow-y:auto;
+    transform:translateX(-50%) translateY(0);
     padding:16px 13px 40px;
   }
-
-  /* ENVELOPE PATAYO BEH, HINDI PA-BOX */
   .envelope{
     position:absolute;z-index:5;left:50%;bottom:0;
     transform:translateX(-50%);
-    width:180px;height:240px;
-    background:#b91c1c;border-radius:0 0 14px 14px;
-    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    width:180px;height:240px;background:#b91c1c;
+    border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35);
   }
   .envelope::before{
     content:"";position:absolute;left:0;bottom:0;z-index:3;
-    border-left:90px solid #dc2626;
-    border-right:90px solid #dc2626;
-    border-top:120px solid transparent;
-    border-bottom:120px solid #7f1d1d;
+    border-left:90px solid #dc2626;border-right:90px solid #dc2626;
+    border-top:120px solid transparent;border-bottom:120px solid #7f1d1d;
     border-radius:0 0 14px 14px;
   }
   .flap{
     position:absolute;left:0;top:0;z-index:4;
-    border-left:90px solid transparent;
-    border-right:90px solid transparent;
-    border-top:105px solid #991b1b;
-    transform-origin:top;transition:transform .7s ease;
+    border-left:90px solid transparent;border-right:90px solid transparent;
+    border-top:105px solid #991b1b;transform-origin:top;transition:transform .7s ease;
   }
   .open .flap{transform:rotateX(180deg)}
   .seal{position:absolute;left:50%;top:88px;transform:translateX(-50%);z-index:6;font-size:26px;transition:.4s}
@@ -59,15 +55,58 @@
 </style>
 </head>
 <body id="bg">
-<div class="container">
-  <h1>For you, Reverie 💙</h1>
+<h1>For you, Reverie 💙</h1>
 
-  <div class="stage" id="stage">
-    <div class="paper" id="paper">
-      <b>For you, Reverie 💙</b><br>
-      <i>January 25</i><br><br>
-      If you're reading this, it means I stayed.<br><br>
-      Not just for one deep night, not just for one surprise, not just when you posted Kupido or greeted me good morning at 10:54. I stayed through ordinary days, through your 👿 when you're hiding your kilig, through your quiet moments, and through the parts of you that you were scared to show me.<br><br>
-      Remember when you asked me, even if you're the worst? Remember when you said you have so much flaws? I answered you that night, but I wanted my actions to answer you more. That's why I waited. I didn't want my confession to be just words, because you told me words of affirmation is your weakness. I wanted you to feel it first before you read it.<br><br>
-      You said malay mo makuha ko loob mo, may chance, you're not being paasa, no spoil muna. I held on to that honesty, Reverie. I never rushed you, I never pressured you, I just stayed magkatabi sayo, like the song you posted. Di alam kung tayo sa huli, okay lang basta magkatabi. Di nagmamadali, basta hayaan lang ang nararamdaman.<br><br>
-      You promised you won't disappear when I need you the most. You promised to remind me
+<div class="stage" id="stage">
+  <div class="paper" id="paper">
+    <b>For you, Reverie 💙</b><br>
+    <i>January 25</i><br><br>
+    Reverie, I love you.<br><br>
+    Love is not proven by how loud it begins, but by how faithfully it remains. Anyone can confess in a moment of emotion, but only a sincere heart can stay consistent when the moment passes. That is why I waited, and that is why I am giving this to you on January 25. I wanted my love to be tested by time before it was spoken by my mouth.<br><br>
+    I love you not because you are perfect, but because I have seen your flaws and still found your worth unchanged. A person is not less deserving of love because she is wounded, tired, or afraid. In truth, love is most meaningful when it chooses to understand what others would easily judge.<br><br>
+    I will stand by you, Reverie.<br><br>
+    To stand by someone is not only to stay when she is easy to love. It is to remain patient when she doubts herself, to remain gentle when she is overwhelmed, and to remain honest when silence would be easier. I will stand by you in your strength and in your weakness, in your clarity and in your confusion.<br><br>
+    I will not rush your heart, because love that pressures is not love, it is impatience wearing the name of love. I will respect your pace, protect your peace, and earn your trust through consistency, not through empty promises.<br><br>
+    If you give me a chance, I will guard it with maturity. If you need time, I will wait with respect. And if one day you are ready, I pray you will find me still here, unchanged in intention, deeper in understanding, and certain in my choice.<br><br>
+    <b>I love you, Reverie. And I will stand by you.</b><br><br>
+    <b>- Reko</b><br>
+    <i>January 25</i> 💙
+  </div>
+
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="seal">❤️</div>
+  </div>
+</div>
+
+<div id="tapText">tap the red envelope beh 👆</div>
+<div id="status">tap anywhere, tutugtog na 💙</div>
+
+<audio id="song" preload="auto" playsinline autoplay loop>
+  <source src="song.mp4" type="audio/mp4">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const song=document.getElementById('song'),status=document.getElementById('status'),stage=document.getElementById('stage');
+stage.addEventListener('click',e=>{
+  if(e.target.closest('#paper') && stage.classList.contains('open')) return;
+  stage.classList.toggle('open');
+  document.getElementById('tapText').innerText=
+    stage.classList.contains('open') ? "scroll mo paper beh ❤️ tap envelope to close" : "tap the red envelope beh 👆";
+  startMusic();
+});
+function startMusic(){
+  if(!song.paused)return;
+  song.muted=false;
+  const p=song.play();
+  if(p)p.then(()=>status.innerText="now playing for you 💙").catch(()=>status.innerText="tap anywhere, tutugtog na 💙");
+}
+window.addEventListener('load',startMusic);
+document.addEventListener('touchstart',startMusic,{passive:true});
+const bgs=["#0a1a3a","#0d2b66","#123a8a","#1a4fb8","#3b0a2a","#7f1d1d"];
+let bgIndex=0;
+setInterval(()=>{bgIndex=(bgIndex+1)%bgs.length;document.getElementById('bg').style.background=bgs[bgIndex];},3000);
+</script>
+</body>
+</html>
