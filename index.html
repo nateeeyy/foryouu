@@ -10,23 +10,69 @@
   h1{position:fixed;top:14px;left:0;right:0;font-style:italic;font-size:.95rem;margin:0;z-index:10}
   #tapText{position:fixed;bottom:40px;left:0;right:0;font-size:.8rem;font-style:italic}
   #status{position:fixed;bottom:20px;left:0;right:0;font-size:.68rem;opacity:.8;font-family:Arial,sans-serif}
-  .stage{position:fixed;top:74%;left:50%;transform:translate(-50%,-50%);width:100vw;height:250px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* ENVELOPE NASA GITNA BEH */
+  .stage{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:170px;height:220px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* PAPER SAME PAYAT NG ENVELOPE, 170px PAREHO */
   .paper{
-    position:absolute;z-index:20;left:50%;bottom:140px;width:220px;
-    background:#fff8e7;color:#24304d;border-radius:14px;
-    padding:0 14px;font-size:.64rem;line-height:1.36;font-style:italic;
+    position:absolute;z-index:20;left:50%;bottom:150px;width:170px;
+    background:#fff8e7;color:#24304d;border-radius:12px;
+    padding:0 12px;font-size:.60rem;line-height:1.35;font-style:italic;
     max-height:0;opacity:0;overflow:hidden;pointer-events:none;
     transform:translateX(-50%) translateY(50px);
     transition:all .9s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
-  .hl{background:#fde047;color:#7f1d1d;font-weight:bold;padding:1px 5px;border-radius:5px}
-  .open .paper{max-height:46vh;opacity:1;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;transform:translateX(-50%) translateY(0);padding:12px 14px 14px}
+  .hl{background:#fde047;color:#7f1d1d;font-weight:bold;padding:1px 4px;border-radius:5px}
+  .open .paper{max-height:40vh;opacity:1;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;transform:translateX(-50%) translateY(0);padding:10px 12px 12px}
+
+  /* ENVELOPE PAYAT, BABABA PAG BINUKSAN */
   .envelope{
-    position:absolute;z-index:5;left:50%;bottom:0;
+    position:absolute;z-index:5;left:50%;top:0;
     transform:translate(-50%,0);transition:transform .9s ease;
     width:170px;height:220px;background:#b91c1c;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35);
   }
-  .open .envelope{transform:translate(-50%,70px)}
+  .open .envelope{transform:translate(-50%,110px)}
+
   .envelope::before{content:"";position:absolute;left:0;bottom:0;z-index:3;border-left:85px solid #dc2626;border-right:85px solid #dc2626;border-top:110px solid transparent;border-bottom:110px solid #7f1d1d;border-radius:0 0 14px 14px}
-  .flap{position:absolute;left:0;top:0;z-index:4;border-left:85px solid transparent;border-right:85px solid transparent;border-top:98px solid #991
+  .flap{position:absolute;left:0;top:0;z-index:4;border-left:85px solid transparent;border-right:85px solid transparent;border-top:98px solid #991b1b;transform-origin:top;transition:transform .7s ease}
+  .open .flap{transform:rotateX(180deg);z-index:1}
+  .seal{position:absolute;left:50%;top:80px;transform:translateX(-50%);z-index:6;font-size:24px;transition:.4s}
+  .open .seal{opacity:0}
+</style>
+</head>
+<body id="bg">
+<h1>For you, Reverie 💙</h1>
+<div class="stage" id="stage">
+  <div class="paper" id="paper"><b>Reverie, Merry Christmas 💙</b><br>This song is for you. Heh, you're the 'R' I kept talking about, my crush I've admired for so long. <span class="hl">I don't like you, i love you.</span> But huwag magmadali, Reverie. I'm not saying this to rush you, or to make you answer me right away. Dahan-dahan lang tayo. Remember when you asked me why I'm not okay? That's when you caught my attention. Then we talked for weeks, and I figured it out slowly, this isn't just a crush. I don't have attachment issues, ah. I love you because I got to know you, how you interact with other people, how you care in simple ways. You said there's nothing to like about you, but that's not true. You just don't see yourself the way I see you. I don't know if this will work or fail, I'm scared too. But we're in the present now, right? We don't need to rush the future. Whatever happens, I'll accept it, I won't run away. My wish this Christmas is just that you're always okay, even on days you don't say you're not. So take your time, Reverie. Huwag kang magmadali, and I won't rush you either. I'm just here, I'll stand by what I said. <span class="hl">I don't like you, i love you, rev</span> <b>- Reko</b> 💙</div>
+  <div class="envelope"><div class="flap"></div><div class="seal">❤️</div></div>
+</div>
+<div id="tapText">tap the red envelope beh 👆</div>
+<div id="status">tap anywhere, tutugtog na 💙</div>
+<audio id="song" preload="auto" playsinline autoplay loop>
+  <source src="song.mp4" type="audio/mp4">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<script>
+const song=document.getElementById('song'),status=document.getElementById('status'),stage=document.getElementById('stage');
+stage.addEventListener('click',e=>{
+  if(e.target.closest('#paper') && stage.classList.contains('open')) return;
+  stage.classList.toggle('open');
+  document.getElementById('tapText').innerText=stage.classList.contains('open')?"scroll mo paper beh ❤️ tap envelope to close":"tap the red envelope beh 👆";
+  startMusic();
+});
+function startMusic(){
+  if(!song.paused)return;
+  song.muted=false;
+  const p=song.play();
+  if(p)p.then(()=>status.innerText="now playing for you 💙").catch(()=>status.innerText="tap anywhere, tutugtog na 💙");
+}
+window.addEventListener('load',startMusic);
+document.addEventListener('touchstart',startMusic,{passive:true});
+const bgs=["#0a1a3a","#0d2b66","#123a8a","#1a4fb8","#3b0a2a","#7f1d1d"];
+let bgIndex=0;
+setInterval(()=>{bgIndex=(bgIndex+1)%bgs.length;document.getElementById('bg').style.background=bgs[bgIndex];},3000);
+</script>
+</body>
+</html>
