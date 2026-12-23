@@ -6,57 +6,74 @@
 <title>For Reverie 💙</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;padding:30px 22px 40px;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;display:flex;justify-content:center;color:white;text-align:center;min-height:100vh}
-  .container{width:100%;max-width:340px}
-  h1{font-style:italic;font-size:1.2rem;line-height:1.4;max-width:260px;margin:10px auto 24px}
-  #status{font-size:.7rem;opacity:.8;font-family:Arial,sans-serif;margin-top:14px}
-  .envelope-area{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  body{margin:0;padding:22px;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh}
+  .container{width:100%;max-width:320px;margin:0 auto}
+  h1{font-style:italic;font-size:1.15rem;margin:20px auto 10px}
+  #status{font-size:.7rem;opacity:.8;font-family:Arial,sans-serif;margin-top:16px}
+  #tapText{margin-top:16px;font-size:.82rem;font-style:italic}
+
+  /* STAGE BEH, ENVELOPE STAY LANG DITO */
+  .stage{
+    position:relative;
+    width:280px;height:230px;
+    margin:0 auto;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
   .paper{
-    width:280px;max-width:100%;margin:0 auto;
-    background:#fff8e7;color:#24304d;border-radius:12px;
-    padding:0 18px;font-size:.8rem;line-height:1.65;font-style:italic;
+    position:absolute;z-index:2;
+    left:50%;bottom:118px;
+    width:235px;
+    background:#fff8e7;color:#24304d;border-radius:10px;
+    padding:0 15px;font-size:.72rem;line-height:1.6;font-style:italic;
     max-height:0;opacity:0;overflow:hidden;
-    transform:translateY(50px) scale(.96);
+    transform:translateX(-50%) translateY(50px) rotate(0deg);
     transition:all .9s ease;
     box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
   .open .paper{
     max-height:1300px;opacity:1;
-    transform:translateY(0) scale(1);
-    padding:22px 18px;margin-bottom:20px;
+    transform:translateX(-50%) translateY(0) rotate(-3deg);
+    padding:18px 15px 42px;
   }
   .envelope{
-    position:relative;width:280px;height:185px;margin:0 auto;
+    position:absolute;z-index:5;
+    left:50%;bottom:0;
+    transform:translateX(-50%);
+    width:250px;height:165px;
     background:#b91c1c;border-radius:0 0 14px 14px;
     box-shadow:0 12px 30px rgba(0,0,0,.35);
   }
   .envelope::before{
     content:"";position:absolute;left:0;bottom:0;z-index:3;
-    border-left:140px solid #dc2626;
-    border-right:140px solid #dc2626;
-    border-top:92px solid transparent;
-    border-bottom:92px solid #7f1d1d;
+    border-left:125px solid #dc2626;
+    border-right:125px solid #dc2626;
+    border-top:82px solid transparent;
+    border-bottom:82px solid #7f1d1d;
     border-radius:0 0 14px 14px;
   }
   .flap{
     position:absolute;left:0;top:0;z-index:4;
-    border-left:140px solid transparent;
-    border-right:140px solid transparent;
-    border-top:102px solid #991b1b;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-top:90px solid #991b1b;
     transform-origin:top;transition:transform .7s ease;
   }
   .open .flap{transform:rotateX(180deg)}
-  .seal{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:5;font-size:32px;transition:.4s}
+  .seal{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:6;font-size:28px;transition:.4s}
   .open .seal{opacity:0}
-  #tapText{margin-top:18px;font-size:.85rem;font-style:italic;opacity:.95}
+
+  /* space sa taas para sa paper pag lumabas, envelope hindi gagalaw */
+  .spacer{height:20px;transition:height .9s ease}
+  .open-wrap .spacer{height:760px}
 </style>
 </head>
 <body id="bg">
-<div class="container">
+<div class="container" id="wrap">
   <h1>For you, Reverie 💙</h1>
+  <div class="spacer"></div>
 
-  <div class="envelope-area" id="envelopeArea">
+  <div class="stage" id="stage">
     <div class="paper">
       <b>For you, Reverie 💙</b><br>
       <i>January 25</i><br><br>
@@ -78,9 +95,9 @@
       <div class="flap"></div>
       <div class="seal">❤️</div>
     </div>
-    <div id="tapText">tap the red envelope beh 👆</div>
   </div>
 
+  <div id="tapText">tap the red envelope beh 👆</div>
   <div id="status">tap anywhere, tutugtog na 💙</div>
 
   <audio id="song" preload="auto" playsinline autoplay loop>
@@ -90,17 +107,16 @@
 </div>
 
 <script>
-const song=document.getElementById('song');
-const status=document.getElementById('status');
-const area=document.getElementById('envelopeArea');
+const song=document.getElementById('song'),status=document.getElementById('status');
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
 
-area.addEventListener('click',()=>{
-  area.classList.toggle('open');
+stage.addEventListener('click',()=>{
+  stage.classList.toggle('open');
+  wrap.classList.toggle('open-wrap');
   document.getElementById('tapText').innerText=
-    area.classList.contains('open') ? "ayan na letter ko beh ❤️ tap ulit to close" : "tap the red envelope beh 👆";
+    stage.classList.contains('open') ? "ayan na letter ko beh ❤️ tap ulit to close" : "tap the red envelope beh 👆";
   startMusic();
 });
-
 function startMusic(){
   if(!song.paused)return;
   song.muted=false;
@@ -109,14 +125,9 @@ function startMusic(){
 }
 window.addEventListener('load',startMusic);
 document.addEventListener('touchstart',startMusic,{passive:true});
-
-/* automatic paiba-iba background beh */
 const bgs=["#0a1a3a","#0d2b66","#123a8a","#1a4fb8","#3b0a2a","#7f1d1d"];
 let bgIndex=0;
-setInterval(()=>{
-  bgIndex=(bgIndex+1)%bgs.length;
-  document.getElementById('bg').style.background=bgs[bgIndex];
-},3000);
+setInterval(()=>{bgIndex=(bgIndex+1)%bgs.length;document.getElementById('bg').style.background=bgs[bgIndex];},3000);
 </script>
 </body>
 </html>
