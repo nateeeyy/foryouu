@@ -12,24 +12,20 @@
   #status{position:fixed;bottom:20px;left:0;right:0;font-size:.68rem;opacity:.8;font-family:Arial,sans-serif}
   .stage{position:fixed;top:78%;left:50%;transform:translate(-50%,-50%);width:100vw;height:210px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .paper{
-    position:absolute;z-index:2;left:50%;bottom:112px;width:92vw;max-width:340px;
+    position:absolute;z-index:20;left:50%;bottom:112px;width:92vw;max-width:340px;
     background:#fff8e7;color:#24304d;border-radius:14px;
     padding:0 15px;font-size:.66rem;line-height:1.36;font-style:italic;
-    max-height:0;opacity:0;overflow:hidden;
+    max-height:0;opacity:0;overflow:hidden;pointer-events:none;
     transform:translateX(-50%) translateY(50px);
     transition:all .9s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
   .hl{background:#fde047;color:#7f1d1d;font-weight:bold;padding:1px 5px;border-radius:5px}
-  .open .paper{
-    max-height:42vh;opacity:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    transform:translateX(-50%) translateY(0);padding:12px 15px 34px;
-  }
-  /* ENVELOPE MATABA NA BEH */
+  .open .paper{max-height:42vh;opacity:1;overflow-y:auto;-webkit-overflow-scrolling:touch;pointer-events:auto;transform:translateX(-50%) translateY(0);padding:12px 15px 14px}
   .envelope{position:absolute;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:260px;height:180px;background:#b91c1c;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
   .envelope::before{content:"";position:absolute;left:0;bottom:0;z-index:3;border-left:130px solid #dc2626;border-right:130px solid #dc2626;border-top:90px solid transparent;border-bottom:90px solid #7f1d1d;border-radius:0 0 14px 14px}
   .flap{position:absolute;left:0;top:0;z-index:4;border-left:130px solid transparent;border-right:130px solid transparent;border-top:95px solid #991b1b;transform-origin:top;transition:transform .7s ease}
-  .open .flap{transform:rotateX(180deg)}
+  .open .flap{transform:rotateX(180deg);z-index:1}
   .seal{position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:6;font-size:26px;transition:.4s}
   .open .seal{opacity:0}
 </style>
@@ -37,7 +33,7 @@
 <body id="bg">
 <h1>For you, Reverie 💙</h1>
 <div class="stage" id="stage">
-  <div class="paper" id="paper"><b>For you, Reverie 💙</b> <i>January 25</i><br>Reverie, <span class="hl">I love you.</span> You are the “R” I kept mentioning, the crush I could not name, the person I have admired for so long in silence. Love is not proven by how loud it begins, but by how faithfully it remains. Anyone can confess in a moment of emotion, but only a sincere heart can stay consistent when the moment passes. That is why I waited, and that is why I am giving this to you on January 25. I wanted my love to be tested by time before it was spoken by my mouth. I love you not because you are perfect, but because I have seen your flaws and still found your worth unchanged. A person is not less deserving of love because she is wounded, tired, or afraid. In truth, love is most meaningful when it chooses to understand what others would easily judge. I will stand by you, Reverie. To stand by someone is not only to stay when she is easy to love. It is to remain patient when she doubts herself, to remain gentle when she is overwhelmed, and to remain honest when silence would be easier. I will stand by you in your strength and in your weakness, in your clarity and in your confusion. I will not rush your heart, because love that pressures is not love, it is impatience wearing the name of love. I will respect your pace, protect your peace, and earn your trust through consistency, not through empty promises. If you give me a chance, I will guard it with maturity. If you need time, I will wait with respect. And if one day you are ready, I pray you will find me still here, unchanged in intention, deeper in understanding, and certain in my choice. <span class="hl">I love you, Reverie.</span> <b>And I will stand by you. - Reko</b> 💙</div>
+  <div class="paper" id="paper"><b>For you, Reverie 💙</b> <i>Merry Christmas</i><br>Reverie, <span class="hl">I love you.</span> You are the “R” I kept mentioning, the crush I could not name, the person I have admired for so long in silence. Love is not proven by how loud it begins, but by how faithfully it remains. Anyone can confess in a moment of emotion, but only a sincere heart can stay consistent when the moment passes. That is why I waited, and that is why I am giving this to you this Christmas. I wanted my love to be tested by time before it was spoken by my mouth. I love you not because you are perfect, but because I have seen your flaws and still found your worth unchanged. A person is not less deserving of love because she is wounded, tired, or afraid. In truth, love is most meaningful when it chooses to understand what others would easily judge. I will stand by you, Reverie. To stand by someone is not only to stay when she is easy to love. It is to remain patient when she doubts herself, to remain gentle when she is overwhelmed, and to remain honest when silence would be easier. I will stand by you in your strength and in your weakness, in your clarity and in your confusion. I will not rush your heart, because love that pressures is not love, it is impatience wearing the name of love. I will respect your pace, protect your peace, and earn your trust through consistency, not through empty promises. If you give me a chance, I will guard it with maturity. If you need time, I will wait with respect. And if one day you are ready, I pray you will find me still here, unchanged in intention, deeper in understanding, and certain in my choice. Merry Christmas, Reverie. I wish you are always okay, and I wish life becomes gentler to you. <span class="hl">I love you, Reverie.</span> <b>And I will stand by you. - Reko</b> 💙</div>
   <div class="envelope"><div class="flap"></div><div class="seal">❤️</div></div>
 </div>
 <div id="tapText">tap the red envelope beh 👆</div>
