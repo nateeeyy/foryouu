@@ -6,128 +6,68 @@
 <title>For Reverie 💙</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;padding:22px;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh}
-  .container{width:100%;max-width:320px;margin:0 auto}
-  h1{font-style:italic;font-size:1.15rem;margin:20px auto 10px}
-  #status{font-size:.7rem;opacity:.8;font-family:Arial,sans-serif;margin-top:16px}
+  body{margin:0;padding:22px;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .container{width:100%;max-width:300px}
+  h1{font-style:italic;font-size:1.1rem;margin:0 auto 18px}
+  #status{font-size:.7rem;opacity:.8;font-family:Arial,sans-serif;margin-top:14px}
   #tapText{margin-top:16px;font-size:.82rem;font-style:italic}
 
-  /* STAGE BEH, ENVELOPE STAY LANG DITO */
-  .stage{
-    position:relative;
-    width:280px;height:230px;
-    margin:0 auto;
-    cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
+  .stage{position:relative;width:220px;height:270px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* PAPER SAME SIZE SA ENVELOPE BEH */
   .paper{
-    position:absolute;z-index:2;
-    left:50%;bottom:118px;
-    width:235px;
-    background:#fff8e7;color:#24304d;border-radius:10px;
-    padding:0 15px;font-size:.72rem;line-height:1.6;font-style:italic;
+    position:absolute;z-index:2;left:50%;bottom:150px;
+    width:180px;background:#fff8e7;color:#24304d;border-radius:10px;
+    padding:0 13px;font-size:.68rem;line-height:1.6;font-style:italic;
     max-height:0;opacity:0;overflow:hidden;
     transform:translateX(-50%) translateY(50px) rotate(0deg);
-    transition:all .9s ease;
-    box-shadow:0 8px 24px rgba(0,0,0,.25);
+    transition:all .9s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
   .open .paper{
-    max-height:1300px;opacity:1;
+    max-height:48vh;opacity:1;overflow-y:auto;
     transform:translateX(-50%) translateY(0) rotate(-3deg);
-    padding:18px 15px 42px;
+    padding:16px 13px 40px;
   }
+
+  /* ENVELOPE PATAYO BEH, HINDI PA-BOX */
   .envelope{
-    position:absolute;z-index:5;
-    left:50%;bottom:0;
+    position:absolute;z-index:5;left:50%;bottom:0;
     transform:translateX(-50%);
-    width:250px;height:165px;
+    width:180px;height:240px;
     background:#b91c1c;border-radius:0 0 14px 14px;
     box-shadow:0 12px 30px rgba(0,0,0,.35);
   }
   .envelope::before{
     content:"";position:absolute;left:0;bottom:0;z-index:3;
-    border-left:125px solid #dc2626;
-    border-right:125px solid #dc2626;
-    border-top:82px solid transparent;
-    border-bottom:82px solid #7f1d1d;
+    border-left:90px solid #dc2626;
+    border-right:90px solid #dc2626;
+    border-top:120px solid transparent;
+    border-bottom:120px solid #7f1d1d;
     border-radius:0 0 14px 14px;
   }
   .flap{
     position:absolute;left:0;top:0;z-index:4;
-    border-left:125px solid transparent;
-    border-right:125px solid transparent;
-    border-top:90px solid #991b1b;
+    border-left:90px solid transparent;
+    border-right:90px solid transparent;
+    border-top:105px solid #991b1b;
     transform-origin:top;transition:transform .7s ease;
   }
   .open .flap{transform:rotateX(180deg)}
-  .seal{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:6;font-size:28px;transition:.4s}
+  .seal{position:absolute;left:50%;top:88px;transform:translateX(-50%);z-index:6;font-size:26px;transition:.4s}
   .open .seal{opacity:0}
-
-  /* space sa taas para sa paper pag lumabas, envelope hindi gagalaw */
-  .spacer{height:20px;transition:height .9s ease}
-  .open-wrap .spacer{height:760px}
 </style>
 </head>
 <body id="bg">
-<div class="container" id="wrap">
+<div class="container">
   <h1>For you, Reverie 💙</h1>
-  <div class="spacer"></div>
 
   <div class="stage" id="stage">
-    <div class="paper">
+    <div class="paper" id="paper">
       <b>For you, Reverie 💙</b><br>
       <i>January 25</i><br><br>
       If you're reading this, it means I stayed.<br><br>
       Not just for one deep night, not just for one surprise, not just when you posted Kupido or greeted me good morning at 10:54. I stayed through ordinary days, through your 👿 when you're hiding your kilig, through your quiet moments, and through the parts of you that you were scared to show me.<br><br>
       Remember when you asked me, even if you're the worst? Remember when you said you have so much flaws? I answered you that night, but I wanted my actions to answer you more. That's why I waited. I didn't want my confession to be just words, because you told me words of affirmation is your weakness. I wanted you to feel it first before you read it.<br><br>
       You said malay mo makuha ko loob mo, may chance, you're not being paasa, no spoil muna. I held on to that honesty, Reverie. I never rushed you, I never pressured you, I just stayed magkatabi sayo, like the song you posted. Di alam kung tayo sa huli, okay lang basta magkatabi. Di nagmamadali, basta hayaan lang ang nararamdaman.<br><br>
-      You promised you won't disappear when I need you the most. You promised to remind me to take care of myself and that I am worth it. You kept that promise in small ways, and that's why my feelings didn't fade. They grew, quietly, consistently.<br><br>
-      So now, on January 25, I will say it clearly, not to pressure you, but to be honest with you: <b>I love you, Reverie.</b> I love every piece of you that you let me meet. I love your soft heart behind your teasing, your honesty behind your fears, and your worth that you sometimes forget.<br><br>
-      If there's still a chance, I will still take care of it. If you need more time, I will still be patient. Because I didn't choose you for a moment. I chose you, and I kept choosing you, day after day.<br><br>
-      Thank you for treasuring me. Now let me treasure you back, properly.<br><br>
-      <b>I love you, Reverie. Flaws and all, worst days and all.</b><br><br>
-      <b>- Reko</b><br>
-      <i>consistently here, since December, until now</i> 💙<br>
-      <i>January 25</i>
-    </div>
-
-    <div class="envelope">
-      <div class="flap"></div>
-      <div class="seal">❤️</div>
-    </div>
-  </div>
-
-  <div id="tapText">tap the red envelope beh 👆</div>
-  <div id="status">tap anywhere, tutugtog na 💙</div>
-
-  <audio id="song" preload="auto" playsinline autoplay loop>
-    <source src="song.mp4" type="audio/mp4">
-    <source src="song.mp3" type="audio/mpeg">
-  </audio>
-</div>
-
-<script>
-const song=document.getElementById('song'),status=document.getElementById('status');
-const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
-
-stage.addEventListener('click',()=>{
-  stage.classList.toggle('open');
-  wrap.classList.toggle('open-wrap');
-  document.getElementById('tapText').innerText=
-    stage.classList.contains('open') ? "ayan na letter ko beh ❤️ tap ulit to close" : "tap the red envelope beh 👆";
-  startMusic();
-});
-function startMusic(){
-  if(!song.paused)return;
-  song.muted=false;
-  const p=song.play();
-  if(p)p.then(()=>status.innerText="now playing for you 💙").catch(()=>status.innerText="tap anywhere, tutugtog na 💙");
-}
-window.addEventListener('load',startMusic);
-document.addEventListener('touchstart',startMusic,{passive:true});
-const bgs=["#0a1a3a","#0d2b66","#123a8a","#1a4fb8","#3b0a2a","#7f1d1d"];
-let bgIndex=0;
-setInterval(()=>{bgIndex=(bgIndex+1)%bgs.length;document.getElementById('bg').style.background=bgs[bgIndex];},3000);
-</script>
-</body>
-</html>
+      You promised you won't disappear when I need you the most. You promised to remind me
