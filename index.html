@@ -7,26 +7,20 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:'Georgia',serif;background:#0a1a3a;transition:background .8s;color:white;text-align:center;min-height:100vh;overflow:hidden}
-  h1{position:fixed;top:24px;left:0;right:0;font-style:italic;font-size:1.05rem;margin:0}
-  #tapText{position:fixed;bottom:48px;left:0;right:0;font-size:.82rem;font-style:italic}
-  #status{position:fixed;bottom:26px;left:0;right:0;font-size:.7rem;opacity:.8;font-family:Arial,sans-serif}
-  .stage{position:fixed;top:58%;left:50%;transform:translate(-50%,-50%);width:220px;height:270px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-
-  /* PAPER MAS MALIIT SA ENVELOPE, WALANG SCROLL BEH */
+  h1{position:fixed;top:18px;left:0;right:0;font-style:italic;font-size:1rem;margin:0}
+  #tapText{position:fixed;bottom:44px;left:0;right:0;font-size:.8rem;font-style:italic}
+  #status{position:fixed;bottom:24px;left:0;right:0;font-size:.68rem;opacity:.8;font-family:Arial,sans-serif}
+  .stage{position:fixed;top:68%;left:50%;transform:translate(-50%,-50%);width:280px;height:270px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .paper{
-    position:absolute;z-index:2;left:50%;bottom:150px;width:155px;
-    background:#fff8e7;color:#24304d;border-radius:10px;
-    padding:0 12px;font-size:.64rem;line-height:1.55;font-style:italic;
+    position:absolute;z-index:2;left:50%;bottom:155px;width:255px;
+    background:#fff8e7;color:#24304d;border-radius:12px;
+    padding:0 14px;font-size:.63rem;line-height:1.38;font-style:italic;
     max-height:0;opacity:0;overflow:hidden;
     transform:translateX(-50%) translateY(50px);
     transition:all .9s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
   .paper b{color:#7f1d1d}
-  .open .paper{
-    max-height:600px;opacity:1;overflow:visible;
-    transform:translateX(-50%) translateY(0);
-    padding:14px 12px 38px;
-  }
+  .open .paper{max-height:520px;opacity:1;overflow:visible;transform:translateX(-50%) translateY(0);padding:12px 14px 38px}
   .envelope{position:absolute;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:180px;height:240px;background:#b91c1c;border-radius:0 0 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
   .envelope::before{content:"";position:absolute;left:0;bottom:0;z-index:3;border-left:90px solid #dc2626;border-right:90px solid #dc2626;border-top:120px solid transparent;border-bottom:120px solid #7f1d1d;border-radius:0 0 14px 14px}
   .flap{position:absolute;left:0;top:0;z-index:4;border-left:90px solid transparent;border-right:90px solid transparent;border-top:105px solid #991b1b;transform-origin:top;transition:transform .7s ease}
@@ -37,38 +31,21 @@
 </head>
 <body id="bg">
 <h1>For you, Reverie 💙</h1>
-
 <div class="stage" id="stage">
-  <div class="paper">
-    <b>For you, Reverie 💙</b><br>
-    <i>January 25</i><br><br>
-    Reverie, I love you.<br><br>
-    Love is not proven by how loud it begins, but by how faithfully it remains. That is why I waited, and why I am giving this to you on January 25. I wanted time to test my heart before my mouth spoke it.<br><br>
-    I love you not because you are perfect, but because I saw your flaws and your worth never changed. You are not less deserving of love when you are tired, wounded, or afraid.<br><br>
-    I will stand by you. In your strength and weakness, in your clarity and confusion. I will not rush your heart, because love that pressures is not love. I will earn your trust through consistency, not empty promises.<br><br>
-    <b>I love you, Reverie. And I will stand by you.</b><br><br>
-    <b>- Reko</b> 💙
-  </div>
-
-  <div class="envelope">
-    <div class="flap"></div>
-    <div class="seal">❤️</div>
-  </div>
+  <div class="paper"><b>For you, Reverie 💙</b> <i>January 25</i><br>Reverie, I love you. Love is not proven by how loud it begins, but by how faithfully it remains. Anyone can confess in a moment of emotion, but only a sincere heart can stay consistent when the moment passes. That is why I waited, and that is why I am giving this to you on January 25. I wanted my love to be tested by time before it was spoken by my mouth. I love you not because you are perfect, but because I have seen your flaws and still found your worth unchanged. A person is not less deserving of love because she is wounded, tired, or afraid. In truth, love is most meaningful when it chooses to understand what others would easily judge. I will stand by you, Reverie. To stand by someone is not only to stay when she is easy to love. It is to remain patient when she doubts herself, to remain gentle when she is overwhelmed, and to remain honest when silence would be easier. I will stand by you in your strength and in your weakness, in your clarity and in your confusion. I will not rush your heart, because love that pressures is not love, it is impatience wearing the name of love. I will respect your pace, protect your peace, and earn your trust through consistency, not through empty promises. If you give me a chance, I will guard it with maturity. If you need time, I will wait with respect. And if one day you are ready, I pray you will find me still here, unchanged in intention, deeper in understanding, and certain in my choice. <b>I love you, Reverie. And I will stand by you. - Reko</b> 💙</div>
+  <div class="envelope"><div class="flap"></div><div class="seal">❤️</div></div>
 </div>
-
 <div id="tapText">tap the red envelope beh 👆</div>
 <div id="status">tap anywhere, tutugtog na 💙</div>
 <audio id="song" preload="auto" playsinline autoplay loop>
   <source src="song.mp4" type="audio/mp4">
   <source src="song.mp3" type="audio/mpeg">
 </audio>
-
 <script>
 const song=document.getElementById('song'),status=document.getElementById('status'),stage=document.getElementById('stage');
 stage.addEventListener('click',()=>{
   stage.classList.toggle('open');
-  document.getElementById('tapText').innerText=
-    stage.classList.contains('open') ? "ayan na beh ❤️ tap envelope to close" : "tap the red envelope beh 👆";
+  document.getElementById('tapText').innerText=stage.classList.contains('open')?"ayan na beh ❤️ tap envelope to close":"tap the red envelope beh 👆";
   startMusic();
 });
 function startMusic(){
